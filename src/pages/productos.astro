@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Sidebar from "../components/Sidebar.astro";
+import Migas from "../components/Migas.astro";
+import { productos } from "../data/productos.js";
+---
+<Layout titulo="Productos">
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Productos" }]} />
+  <h1>Productos</h1>
+  <div class="catalogo">
+    <Sidebar />
+    <div class="grilla">{productos.map((p) => <ProductCard {...p} />)}</div>
+  </div>
+</Layout>
+
+<style>
+  .catalogo { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; }
+  @media (max-width: 700px) { .catalogo { grid-template-columns: minmax(0, 1fr); } }
+</style>

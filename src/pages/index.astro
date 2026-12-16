@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Categorias from "../components/secciones/Categorias.astro";
+import { productos } from "../data/productos.js";
+---
+<Layout titulo="Inicio">
+  <section class="seccion">
+    <h1>Artesanías del Austro</h1>
+    <p>Hechas a mano en Cuenca y sus alrededores.</p>
+    <a class="boton" href="/productos">Ver el catálogo</a>
+  </section>
+  <Categorias />
+  <section class="seccion">
+    <h2>Destacados</h2>
+    <div class="grilla">{productos.slice(0, 3).map((p) => <ProductCard {...p} />)}</div>
+  </section>
+</Layout>

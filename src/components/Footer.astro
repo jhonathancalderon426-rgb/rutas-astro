@@ -1,0 +1,27 @@
+---
+import { menuPrincipal } from "../data/navegacion.js";
+import { categorias, crearSlug } from "../data/productos.js";
+---
+<footer>
+  <div>
+    <section>
+      <h2>Tienda</h2>
+      {menuPrincipal.map((e) => <a href={e.href}>{e.texto}</a>)}
+    </section>
+    <section>
+      <h2>Categorías</h2>
+      {categorias.map((c) => <a href={`/categoria/${crearSlug(c)}`}>{c}</a>)}
+    </section>
+    <section>
+      <h2>Tienda Austro</h2>
+      <p>Artesanías del Austro · Cuenca, Ecuador</p>
+    </section>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--oscuro); color: var(--paja); padding: 24px 20px; }
+  div { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  h2 { font-size: 1rem; color: #fff; }
+  a { display: block; color: var(--paja); padding: 3px 0; }
+</style>

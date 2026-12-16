@@ -1,0 +1,34 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+import { productos, categorias, crearSlug } from "../data/productos.js";
+---
+<Layout titulo="Mapa del sitio">
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Mapa del sitio" }]} />
+  <h1>Mapa del sitio</h1>
+  <ul>
+    <li><a href="/">Inicio</a>
+      <ul>
+        <li><a href="/productos">Productos</a>
+          <ul>
+            {categorias.map((c) => (
+              <li><a href={`/categoria/${crearSlug(c)}`}>{c}</a>
+                <ul>
+                  {productos.filter((p) => p.categoria === c).map((p) => (
+                    <li><a href={`/producto/${p.id}`}>{p.nombre}</a> · ${p.precio.toFixed(2)}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </li>
+        <li><a href="/mapa-del-sitio">Mapa del sitio</a></li>
+      </ul>
+    </li>
+  </ul>
+</Layout>
+
+<style>
+  ul { line-height: 1.9; }
+  a { color: var(--principal); }
+</style>

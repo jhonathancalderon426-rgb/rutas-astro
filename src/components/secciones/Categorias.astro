@@ -1,0 +1,11 @@
+---
+import { categorias, crearSlug } from "../../data/productos.js";
+---
+<section class="seccion">
+  <h2>Explora por categoría</h2>
+  {categorias.map((c) => <a class="boton boton-claro" href={`/categoria/${crearSlug(c)}`}>{c}</a>)}
+</section>
+
+<style>
+  a { margin: 0 8px 8px 0; }
+</style>

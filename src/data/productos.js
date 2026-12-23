@@ -6,6 +6,8 @@ export const productos = [
   {"id": 4, "nombre": "Chal de Ikat", "categoria": "Textiles", "precio": 40, "imagen": "/img/chal.svg", "descripcion": "Chal teñido con la técnica tradicional Ikat."},
   {"id": 5, "nombre": "Juego de tazas de barro", "categoria": "Cerámica", "precio": 22, "imagen": "/img/tazas.svg", "descripcion": "Cuatro tazas de barro esmaltado."},
   {"id": 6, "nombre": "Canasto de duda", "categoria": "Cestería", "precio": 18, "imagen": "/img/canasto.svg", "descripcion": "Canasto resistente tejido con fibra de duda."},
+  {"id": 7, "nombre": "Poncho de lana", "categoria": "Textiles", "precio": 55, "imagen": "/img/chal.svg", "descripcion": "Poncho tejido en telar."},
+  {"id": 8, "nombre": "Anillo de plata", "categoria": "Joyería", "precio": 25, "imagen": "/img/aretes.svg", "descripcion": "Anillo hecho a mano."},
 ];
 
 export const categorias = [...new Set(productos.map((p) => p.categoria))];

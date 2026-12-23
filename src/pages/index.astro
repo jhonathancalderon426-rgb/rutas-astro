@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { artesanos } from "../data/artesanos.js";
 import ProductCard from "../components/ProductCard.astro";
 import Categorias from "../components/secciones/Categorias.astro";
 import { productos } from "../data/productos.js";
@@ -16,3 +17,10 @@ import { productos } from "../data/productos.js";
     <div class="grilla">{productos.slice(0, 3).map((p) => <ProductCard {...p} />)}</div>
   </section>
 </Layout>
+
+<section class="seccion" id="artesanos">
+  <h2>Nuestros artesanos</h2>
+  <ul>
+    {artesanos.map((a) => <li><a href={`/artesano/${a.slug}`}>{a.nombre}</a> · {a.oficio}</li>)}
+  </ul>
+</section>

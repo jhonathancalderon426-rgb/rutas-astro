@@ -2,6 +2,8 @@
 export const menuPrincipal = [
   { texto: "Inicio", href: "/" },
   { texto: "Productos", href: "/productos" },
+  { texto: "Nosotros", href: "/nosotros" },
+  { texto: "Contacto", href: "/contacto" },
   { texto: "Mapa del sitio", href: "/mapa-del-sitio" },
 ];
 

@@ -1,4 +1,6 @@
 ---
+import { menuPrincipal } from "../data/navegacion.js";
+import { artesanos } from "../data/artesanos.js";
 import Layout from "../layouts/Layout.astro";
 import Migas from "../components/Migas.astro";
 import { productos, categorias, crearSlug } from "../data/productos.js";
@@ -22,7 +24,14 @@ import { productos, categorias, crearSlug } from "../data/productos.js";
             ))}
           </ul>
         </li>
-        <li><a href="/mapa-del-sitio">Mapa del sitio</a></li>
+        {menuPrincipal.filter((e) => e.href !== "/" && e.href !== "/productos").map((e) => (
+          <li><a href={e.href}>{e.texto}</a></li>
+        ))}
+        <li><a href="/#artesanos">Artesanos</a>
+          <ul>
+            {artesanos.map((a) => <li><a href={`/artesano/${a.slug}`}>{a.nombre}</a></li>)}
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>
